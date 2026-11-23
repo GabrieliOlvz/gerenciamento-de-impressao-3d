@@ -48,7 +48,7 @@ public class Calculadora extends javax.swing.JPanel {
         jLabel11 = new javax.swing.JLabel();
         jTextFieldLucro = new javax.swing.JTextField();
         jLabel1 = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
+        jButtonCalcular = new javax.swing.JButton();
         jPanel2 = new javax.swing.JPanel();
         jLabel13 = new javax.swing.JLabel();
         jLabel14 = new javax.swing.JLabel();
@@ -113,10 +113,15 @@ public class Calculadora extends javax.swing.JPanel {
         jLabel1.setForeground(new java.awt.Color(51, 102, 255));
         jLabel1.setText("Dados da Impressão:");
 
-        jButton1.setBackground(new java.awt.Color(0, 51, 255));
-        jButton1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jButton1.setText("Calcular");
+        jButtonCalcular.setBackground(new java.awt.Color(0, 51, 255));
+        jButtonCalcular.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jButtonCalcular.setForeground(new java.awt.Color(255, 255, 255));
+        jButtonCalcular.setText("Calcular");
+        jButtonCalcular.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonCalcularActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -126,7 +131,7 @@ public class Calculadora extends javax.swing.JPanel {
                 .addContainerGap(15, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 292, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jButtonCalcular, javax.swing.GroupLayout.PREFERRED_SIZE, 292, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(47, 47, 47))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addComponent(jLabel5)
@@ -219,7 +224,7 @@ public class Calculadora extends javax.swing.JPanel {
                     .addComponent(jLabel11)
                     .addComponent(jTextFieldLucro, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
-                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jButtonCalcular, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(16, 16, 16))
         );
 
@@ -277,8 +282,8 @@ public class Calculadora extends javax.swing.JPanel {
                 .addContainerGap()
                 .addComponent(jLabel18)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 111, Short.MAX_VALUE)
-                .addComponent(jLabelValBruto, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(54, 54, 54))
+                .addComponent(jLabelValBruto, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -307,8 +312,8 @@ public class Calculadora extends javax.swing.JPanel {
                 .addContainerGap()
                 .addComponent(jLabel19)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jLabelValFinal, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(53, 53, 53))
+                .addComponent(jLabelValFinal, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
         jPanel5Layout.setVerticalGroup(
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -344,14 +349,14 @@ public class Calculadora extends javax.swing.JPanel {
                 .addGap(20, 20, 20)
                 .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(jPanel6Layout.createSequentialGroup()
-                        .addComponent(jLabel20)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jLabelValPeca, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel6Layout.createSequentialGroup()
                         .addComponent(jLabel21)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jLabelLucro, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(47, 47, 47))
+                        .addComponent(jLabelLucro, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel6Layout.createSequentialGroup()
+                        .addComponent(jLabel20)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jLabelValPeca, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap())
         );
         jPanel6Layout.setVerticalGroup(
             jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -394,12 +399,11 @@ public class Calculadora extends javax.swing.JPanel {
                     .addComponent(jLabel16)
                     .addComponent(jLabel13))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabelEnergia, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabelFilamento, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabelEmbalagem, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabelDepreciacao, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(52, 52, 52))
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jLabelDepreciacao, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 109, Short.MAX_VALUE)
+                    .addComponent(jLabelEnergia, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabelFilamento, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabelEmbalagem, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jPanel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -464,9 +468,14 @@ public class Calculadora extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void jButtonCalcularActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonCalcularActionPerformed
+        // TODO add your handling code here:
+        calcular();
+    }//GEN-LAST:event_jButtonCalcularActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButtonCalcular;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -512,4 +521,150 @@ public class Calculadora extends javax.swing.JPanel {
     private javax.swing.JTextField jTextFieldQtdPecas;
     private javax.swing.JTextField jTextFieldQtdUsada;
     // End of variables declaration//GEN-END:variables
+
+// Convertendo os valores
+    
+    private double converterNumero(javax.swing.JTextField campo) {
+
+    String valor = campo.getText().trim();
+
+    if (valor.isEmpty()) {
+        throw new IllegalArgumentException(
+            "Preencha todos os campos."
+        );
+    }
+
+    if (valor.contains(",")) {
+        valor = valor.replace(".", "").replace(",", ".");
+    }
+
+    double numero = Double.parseDouble(valor);
+
+    if (!Double.isFinite(numero) || numero < 0) {
+        throw new IllegalArgumentException(
+            "Digite apenas valores positivos."
+        );
+    }
+
+    return numero;
+}
+
+    
+// Formatando os valores
+    
+    private String formatarMoeda(double valor) {
+
+    return String.format(
+        new java.util.Locale("pt", "BR"),
+        "R$ %.2f",
+        valor
+    );
+}
+    
+    
+// Método principal calculadora
+    
+    private void calcular() {
+
+    try {
+
+        // Entrada de dados
+        double valorKg = converterNumero(jTextFieldFilamento);
+        double gramas = converterNumero(jTextFieldQtdUsada);
+
+        double horas = converterNumero(jTextFieldHoras);
+        double minutos = converterNumero(jTextFieldMinutos);
+
+        double energia = converterNumero(jTextFieldEnergia);
+        double depreciacao = converterNumero(jTextFieldDepreciação);
+        double embalagem = converterNumero(jTextFieldEmbalagem);
+
+        double quantidade = converterNumero(jTextFieldQtdPecas);
+        double lucroPercentual = converterNumero(jTextFieldLucro);
+
+        // Validacoes
+        if (quantidade <= 0 || quantidade != Math.floor(quantidade)) {
+            throw new IllegalArgumentException(
+                "A quantidade deve ser um número inteiro maior que zero."
+            );
+        }
+
+        if (minutos >= 60) {
+            throw new IllegalArgumentException(
+                "Os minutos devem estar entre 0 e 59."
+            );
+        }
+
+        if (horas == 0 && minutos == 0) {
+            throw new IllegalArgumentException(
+                "Informe o tempo de impressão."
+            );
+        }
+
+        // Converter tempo para horas
+        double tempoTotal = horas + (minutos / 60.0);
+
+        // Calcular custo do filamento
+        double custoFilamento = (valorKg / 1000) * gramas;
+
+        // Calcular custo da energia
+        double custoEnergia = energia * tempoTotal;
+
+        // Calcular depreciacao
+        double custoDepreciacao = depreciacao * tempoTotal;
+
+        // Somar custos
+        double custoTotal = custoFilamento
+                + custoEnergia
+                + custoDepreciacao
+                + embalagem;
+
+        // Calcular lucro desejado
+        double valorLucro = custoTotal * (lucroPercentual / 100);
+
+        // Valor final da producao
+        double valorFinal = custoTotal + valorLucro;
+
+        // Valor por peca
+        double valorPeca = valorFinal / quantidade;
+
+        // Exibir resultados
+        jLabelFilamento.setText(formatarMoeda(custoFilamento));
+
+        jLabelEnergia.setText(formatarMoeda(custoEnergia));
+
+        jLabelDepreciacao.setText(formatarMoeda(custoDepreciacao));
+
+        jLabelEmbalagem.setText(formatarMoeda(embalagem));
+
+        jLabelValBruto.setText(formatarMoeda(custoTotal));
+
+        jLabelLucro.setText(formatarMoeda(valorLucro));
+
+        jLabelValPeca.setText(formatarMoeda(valorPeca));
+
+        jLabelValFinal.setText(formatarMoeda(valorFinal));
+
+    } catch (NumberFormatException e) {
+
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "Digite valores numéricos válidos.",
+            "Erro",
+            javax.swing.JOptionPane.ERROR_MESSAGE
+        );
+
+    } catch (IllegalArgumentException e) {
+
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            e.getMessage(),
+            "Atenção",
+            javax.swing.JOptionPane.WARNING_MESSAGE
+        );
+    }
+}
+    
+   
+    
 }

@@ -99,9 +99,6 @@ public class TelaInicial extends javax.swing.JFrame {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 jLabelInicioMouseClicked(evt);
             }
-            public void mouseEntered(java.awt.event.MouseEvent evt) {
-                jLabelInicioMouseEntered(evt);
-            }
             public void mouseExited(java.awt.event.MouseEvent evt) {
                 jLabelInicioMouseExited(evt);
             }
@@ -251,12 +248,6 @@ public class TelaInicial extends javax.swing.JFrame {
             jPanel3.setBackground(new java.awt.Color(0, 51, 204));
         }
     }//GEN-LAST:event_jPanel3MouseExited
-
-    private void jLabelInicioMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelInicioMouseEntered
-        // TODO add your handling code here:
-        // Só remove o destaque se ele não for o botão selecionado atual
-       jPanel3.setBackground(new java.awt.Color(51, 102, 255));
-    }//GEN-LAST:event_jLabelInicioMouseEntered
 
     private void jLabelInicioMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabelInicioMouseExited
         // TODO add your handling code here:

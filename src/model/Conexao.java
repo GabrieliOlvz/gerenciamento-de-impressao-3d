@@ -1,12 +1,11 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package model;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.sql.Statement;
+
 
 /**
  *
@@ -15,14 +14,36 @@ import java.sql.SQLException;
 public class Conexao {
 
     private static final String URL =
-            "jdbc:mysql://localhost:3306/impressao3d";
-
-    private static final String USUARIO = "root";
-    private static final String SENHA = "Gabrieli0402";
+            "jdbc:sqlite:impressao3d.db";
 
     public static Connection conectar() throws SQLException {
-        return DriverManager.getConnection(
-                URL, USUARIO, SENHA
-        );
+
+        Connection conexao =
+                DriverManager.getConnection(URL);
+
+        try (Statement stmt = conexao.createStatement()) {
+
+            stmt.execute("PRAGMA foreign_keys = ON");
+
+            stmt.execute("""
+                CREATE TABLE IF NOT EXISTS impressoes (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    modelo VARCHAR(100) NOT NULL,
+                    material VARCHAR(50),
+                    cor VARCHAR(50),
+                    quantidade INTEGER,
+                    filamento REAL,
+                    horas INTEGER,
+                    minutos INTEGER,
+                    status VARCHAR(30)
+                )
+            """);
+
+        } catch (SQLException e) {
+            conexao.close();
+            throw e;
+        }
+
+        return conexao;
     }
 }
