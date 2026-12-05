@@ -60,7 +60,3 @@ O banco de dados `impressao3d.db` será criado automaticamente na primeira conex
 Vídeo demonstrativo com a apresentação das funcionalidades e da estrutura do código:
 
 [Assistir à apresentação do projeto](https://youtu.be/vwmV8QWVSE4)
-
-## Repositório
-
-[Gerenciamento de Impressão 3D](https://github.com/GabrieliOlvz/gerenciamento-de-impressao-3d)
