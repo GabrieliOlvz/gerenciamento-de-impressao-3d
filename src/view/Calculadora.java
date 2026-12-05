@@ -4,6 +4,8 @@
  */
 package view;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author Gabrieli
@@ -333,7 +335,7 @@ public class Calculadora extends javax.swing.JPanel {
 
         jLabel21.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel21.setForeground(new java.awt.Color(51, 51, 51));
-        jLabel21.setText("Lucro (100%):");
+        jLabel21.setText("Lucro (%):");
 
         jLabelLucro.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jLabelLucro.setText("R$ ");
@@ -564,107 +566,86 @@ public class Calculadora extends javax.swing.JPanel {
     
 // Método principal calculadora
     
-    private void calcular() {
-
+private void calcular() {
     try {
-
-        // Entrada de dados
         double valorKg = converterNumero(jTextFieldFilamento);
         double gramas = converterNumero(jTextFieldQtdUsada);
-
         double horas = converterNumero(jTextFieldHoras);
         double minutos = converterNumero(jTextFieldMinutos);
-
         double energia = converterNumero(jTextFieldEnergia);
         double depreciacao = converterNumero(jTextFieldDepreciação);
         double embalagem = converterNumero(jTextFieldEmbalagem);
-
         double quantidade = converterNumero(jTextFieldQtdPecas);
         double lucroPercentual = converterNumero(jTextFieldLucro);
 
-        // Validacoes
+        // Validar quantidade de peças
         if (quantidade <= 0 || quantidade != Math.floor(quantidade)) {
-            throw new IllegalArgumentException(
-                "A quantidade deve ser um número inteiro maior que zero."
-            );
+            JOptionPane.showMessageDialog(this,
+                    "Informe uma quantidade inteira maior que zero.");
+            return;
         }
 
-        if (minutos >= 60) {
-            throw new IllegalArgumentException(
-                "Os minutos devem estar entre 0 e 59."
-            );
+        // Validar minutos
+        if (minutos < 0 || minutos >= 60) {
+            JOptionPane.showMessageDialog(this,
+                    "Informe os minutos entre 0 e 59.");
+            return;
         }
 
-        if (horas == 0 && minutos == 0) {
-            throw new IllegalArgumentException(
-                "Informe o tempo de impressão."
-            );
+        // Validar horas e minutos
+        if (horas < 0 || (horas == 0 && minutos == 0)) {
+            JOptionPane.showMessageDialog(this,
+                    "Informe um tempo de impressão válido.");
+            return;
         }
 
-        // Converter tempo para horas
+        // Validar valores negativos
+        if (valorKg < 0 || gramas < 0 || energia < 0
+                || depreciacao < 0 || embalagem < 0
+                || lucroPercentual < 0) {
+            JOptionPane.showMessageDialog(this,
+                    "Os valores não podem ser negativos.");
+            return;
+        }
+
+        // Tempo total
         double tempoTotal = horas + (minutos / 60.0);
 
-        // Calcular custo do filamento
+        // Custos
         double custoFilamento = (valorKg / 1000) * gramas;
-
-        // Calcular custo da energia
         double custoEnergia = energia * tempoTotal;
-
-        // Calcular depreciacao
         double custoDepreciacao = depreciacao * tempoTotal;
 
-        // Somar custos
-        double custoTotal = custoFilamento
-                + custoEnergia
-                + custoDepreciacao
-                + embalagem;
+        // Valor bruto de uma peça
+        double valorBrutoUnitario = custoFilamento + custoEnergia
+                + custoDepreciacao + embalagem;
 
-        // Calcular lucro desejado
+        // Valor bruto considerando todas as peças
+        double custoTotal = valorBrutoUnitario * quantidade;
+
+        // Lucro sobre o valor bruto total
         double valorLucro = custoTotal * (lucroPercentual / 100);
 
-        // Valor final da producao
+        // Valor final de todas as peças
         double valorFinal = custoTotal + valorLucro;
 
-        // Valor por peca
-        double valorPeca = valorFinal / quantidade;
+        // Valor de cada peça
+        double valorPeca = custoTotal / quantidade;
 
         // Exibir resultados
         jLabelFilamento.setText(formatarMoeda(custoFilamento));
-
         jLabelEnergia.setText(formatarMoeda(custoEnergia));
-
         jLabelDepreciacao.setText(formatarMoeda(custoDepreciacao));
-
         jLabelEmbalagem.setText(formatarMoeda(embalagem));
 
         jLabelValBruto.setText(formatarMoeda(custoTotal));
-
         jLabelLucro.setText(formatarMoeda(valorLucro));
-
         jLabelValPeca.setText(formatarMoeda(valorPeca));
-
         jLabelValFinal.setText(formatarMoeda(valorFinal));
-
+        
     } catch (NumberFormatException e) {
-
-        javax.swing.JOptionPane.showMessageDialog(
-            this,
-            "Digite valores numéricos válidos.",
-            "Erro",
-            javax.swing.JOptionPane.ERROR_MESSAGE
-        );
-
-    } catch (IllegalArgumentException e) {
-
-        javax.swing.JOptionPane.showMessageDialog(
-            this,
-            e.getMessage(),
-            "Atenção",
-            javax.swing.JOptionPane.WARNING_MESSAGE
-        );
+        JOptionPane.showMessageDialog(this,
+                "Preencha os campos corretamente. Utilize apenas números válidos.");
     }
 }
-    
-   
-    
 }
